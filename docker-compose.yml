@@ -1,0 +1,70 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:8080"
+    depends_on:
+      - auth-service
+      - event-service
+      - booking-service
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    env_file:
+      - ./auth-service/.env
+    ports:
+      - "4001:4001"
+    depends_on:
+      - mongo
+
+  event-service:
+    build: ./event-service
+    container_name: event-service
+    env_file:
+      - ./event-service/.env
+    ports:
+      - "4002:4002"
+    depends_on:
+      - mongo
+
+  booking-service:
+    build: ./booking-service
+    container_name: booking-service
+    env_file:
+      - ./booking-service/.env
+    ports:
+      - "4003:4003"
+    depends_on:
+      - mongo
+      - redis
+      - event-service
+      - payment-notification-service
+
+  payment-notification-service:
+    build: ./payment-notification-service
+    container_name: payment-notification-service
+    env_file:
+      - ./payment-notification-service/.env
+    ports:
+      - "4004:4004"
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

@@ -1,0 +1,13 @@
+const express = require("express"); const cors = require("cors"); const jwt = require("jsonwebtoken"); const mongoose = require("mongoose"); require("dotenv").config();
+const app = express(); app.use(cors()); app.use(express.json());
+const Event = mongoose.model("Event", new mongoose.Schema({event_id:{type:String,unique:true,required:true},name:{type:String,required:true},total_tickets:{type:Number,required:true},available_tickets:{type:Number,required:true}}, {timestamps:true}));
+const reject = (req,res)=> (req.headers.accept||"").includes("text/html") ? res.redirect(`${process.env.FRONTEND_URL}/login`) : res.status(401).json({message:"Unauthorized"});
+const auth=(req,res,next)=>{const t=(req.headers.authorization||"").replace("Bearer ",""); if(!t) return reject(req,res); try{req.user=jwt.verify(t,process.env.JWT_SECRET);next();}catch{return reject(req,res);}};
+const service=(req,res,next)=> req.headers['x-service-token']===process.env.SERVICE_TOKEN ? next() : res.status(403).json({message:"Forbidden"});
+app.get('/events', async (req,res)=>res.json({events:await Event.find().sort({createdAt:-1}).lean()}));
+app.post('/events', auth, async (req,res)=>{const {event_id,name,total_tickets}=req.body; if(!event_id||!name||!total_tickets) return res.status(400).json({message:"Missing required fields"}); const event=await Event.create({event_id,name,total_tickets,available_tickets:total_tickets}); res.status(201).json({event});});
+app.post('/internal/events/:eventId/reserve', service, async (req,res)=>{const event=await Event.findOneAndUpdate({event_id:req.params.eventId,available_tickets:{$gt:0}},{$inc:{available_tickets:-1}},{new:true}); if(!event) return res.status(409).json({message:"Sold out"}); res.json({event});});
+app.post('/internal/events/:eventId/release', service, async (req,res)=>{const event=await Event.findOneAndUpdate({event_id:req.params.eventId},{$inc:{available_tickets:1}},{new:true}); if(!event) return res.status(404).json({message:"Event not found"}); if(event.available_tickets>event.total_tickets){event.available_tickets=event.total_tickets; await event.save();} res.json({event});});
+app.get('/health',(req,res)=>res.json({status:'ok',service:'event'}));
+async function seed(){ if(await Event.countDocuments()) return; await Event.insertMany([{event_id:'E-1001',name:'Rock Blitz Night',total_tickets:50,available_tickets:50},{event_id:'E-1002',name:'Startup Founders Meetup',total_tickets:40,available_tickets:40},{event_id:'E-1003',name:'EDM Neon Party',total_tickets:75,available_tickets:75}]); }
+mongoose.connect(process.env.MONGO_URL).then(async()=>{await seed(); app.listen(process.env.PORT,()=>console.log(`Event service listening on ${process.env.PORT}`));});

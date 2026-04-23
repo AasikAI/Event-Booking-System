@@ -1,0 +1,5 @@
+const express = require("express"); const cors = require("cors"); require("dotenv").config();
+const app = express(); app.use(cors()); app.use(express.json());
+app.post('/payments/process', (req,res)=>{const {bookingId,userId,eventId}=req.body; if(!bookingId||!userId||!eventId) return res.status(400).json({message:'Missing fields'}); const ok=Math.random()<Number(process.env.PAYMENT_SUCCESS_RATE||0.7); const paymentId=`PAY-${Date.now()}-${Math.floor(Math.random()*9999)}`; if(ok){console.log(`[NOTIFY] Booking ${bookingId} confirmed for user ${userId} on event ${eventId}`); return res.json({status:'success',paymentId});} console.log(`[NOTIFY] Booking ${bookingId} failed payment for user ${userId} on event ${eventId}`); return res.json({status:'failed',paymentId,reason:'Mock gateway declined'});});
+app.get('/health',(req,res)=>res.json({status:'ok',service:'payment-notification'}));
+app.listen(process.env.PORT,()=>console.log(`Payment/Notification service listening on ${process.env.PORT}`));
