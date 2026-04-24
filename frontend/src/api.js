@@ -1,7 +1,7 @@
 const API = {
-  auth: import.meta.env.VITE_AUTH_URL || "http://localhost:4001",
-  events: import.meta.env.VITE_EVENT_URL || "http://localhost:4002",
-  booking: import.meta.env.VITE_BOOKING_URL || "http://localhost:4003"
+  auth: import.meta.env.VITE_AUTH_URL || "/api/auth",
+  events: import.meta.env.VITE_EVENT_URL || "/api/events",
+  booking: import.meta.env.VITE_BOOKING_URL || "/api/bookings"
 };
 export const getToken = () => localStorage.getItem("token");
 export const setToken = (t) => localStorage.setItem("token", t);
@@ -14,9 +14,9 @@ async function request(url, options = {}) {
   return data;
 }
 export const api = {
-  signup: (p) => request(`${API.auth}/auth/signup`, { method: "POST", body: JSON.stringify(p) }),
-  login: (p) => request(`${API.auth}/auth/login`, { method: "POST", body: JSON.stringify(p) }),
-  events: () => request(`${API.events}/events`),
-  book: (eventId) => request(`${API.booking}/bookings`, { method: "POST", headers: { Authorization: `Bearer ${getToken()}` }, body: JSON.stringify({ eventId }) }),
-  bookingStatus: (id) => request(`${API.booking}/bookings/${id}`, { headers: { Authorization: `Bearer ${getToken()}` } })
+  signup: (p) => request(`${API.auth}/signup`, { method: "POST", body: JSON.stringify(p) }),
+  login: (p) => request(`${API.auth}/login`, { method: "POST", body: JSON.stringify(p) }),
+  events: () => request(API.events),
+  book: (eventId) => request(API.booking, { method: "POST", headers: { Authorization: `Bearer ${getToken()}` }, body: JSON.stringify({ eventId }) }),
+  bookingStatus: (id) => request(`${API.booking}/${id}`, { headers: { Authorization: `Bearer ${getToken()}` } })
 };

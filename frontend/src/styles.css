@@ -1,1 +1,179 @@
-*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(120deg,#fff8e1,#ffe4ec);color:#2a2a2a}.app{max-width:1100px;margin:0 auto;padding:16px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}.topbar nav{display:flex;gap:12px;align-items:center}a{text-decoration:none;color:#ef476f;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 8px 20px rgba(255,99,132,.2)}.btn{border:none;background:linear-gradient(90deg,#ff9f1c,#ff4d6d);color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}.btn.secondary{margin-top:10px;background:linear-gradient(90deg,#2ec4b6,#06d6a0)}.formWrap{max-width:420px;background:#fff;padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(10,10,10,.1)}input{width:100%;margin-bottom:10px;padding:10px;border:1px solid #f7b2b7;border-radius:10px}.error{color:#c1121f}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg, #fff8e1, #ffe4ec);
+  color: #2a2a2a;
+}
+
+.bgFx {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4px);
+  opacity: 0.55;
+  animation: float 12s ease-in-out infinite;
+}
+
+.blobOne {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #ff9f1c, transparent 70%);
+  top: -40px;
+  left: -30px;
+}
+
+.blobTwo {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #ff4d6d, transparent 70%);
+  right: -80px;
+  top: 140px;
+  animation-delay: 1.6s;
+}
+
+.blobThree {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, #06d6a0, transparent 70%);
+  left: 40%;
+  bottom: -100px;
+  animation-delay: 0.8s;
+}
+
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(5px);
+  padding: 10px 16px;
+  border-radius: 14px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+a {
+  text-decoration: none;
+  color: #ef476f;
+  font-weight: 700;
+}
+
+.hero {
+  margin: 18px 0;
+  background: linear-gradient(90deg, rgba(255, 159, 28, 0.2), rgba(255, 77, 109, 0.2));
+  border: 1px solid rgba(255, 77, 109, 0.25);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.marqueeWrap {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 14px 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 159, 28, 0.35);
+}
+
+.marqueeTrack {
+  display: inline-flex;
+  min-width: 100%;
+  animation: slide 20s linear infinite;
+}
+
+.marqueeTrack.reverse {
+  animation-direction: reverse;
+}
+
+.marqueeItem {
+  padding: 12px 18px;
+  font-weight: 700;
+  color: #ef476f;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(255, 99, 132, 0.2);
+  border: 1px solid rgba(255, 77, 109, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.statusCard {
+  max-width: 560px;
+}
+
+.btn {
+  border: none;
+  background: linear-gradient(90deg, #ff9f1c, #ff4d6d);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.secondary {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #2ec4b6, #06d6a0);
+}
+
+.formWrap {
+  max-width: 420px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(10, 10, 10, 0.1);
+}
+
+input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #f7b2b7;
+  border-radius: 10px;
+}
+
+.error {
+  color: #c1121f;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-22px) scale(1.06); }
+}
